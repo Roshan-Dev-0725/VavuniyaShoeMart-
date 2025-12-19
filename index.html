@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vavuniya Mart | Premium Shoes</title>
+    <style>
+        :root { 
+            --primary: #0f172a; 
+            --accent: #b45309; 
+            --gray: #f8fafc; 
+            --whatsapp: #25D366; 
+            --white: #ffffff;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: var(--white); color: var(--primary); }
+        
+        /* Navigation */
+        nav { 
+            padding: 1rem 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid #e2e8f0; 
+            position: sticky; 
+            top: 0; 
+            background: white; 
+            z-index: 1000; 
+        }
+        .logo { font-weight: 800; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 1px; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--primary); font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        section { display: none; min-height: 80vh; animation: fadeIn 0.5s; }
+        section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Home Section with Background Image */
+        #home { 
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex; /* Flex is used here when active */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 5%;
+        }
+        #home.active { display: flex; } /* Ensure flex layout when active */
+        
+        #home h1 { font-size: 3.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        #home p { font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; }
+        .cta-btn { 
+            background: var(--whatsapp); 
+            color: white; 
+            padding: 18px 40px; 
+            border-radius: 50px; 
+            border: none; 
+            font-weight: 700; 
+            font-size: 1.1rem;
+            cursor: pointer; 
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .cta-btn:hover { background: #1eb954; transform: scale(1.05); }
+
+        /* Shop Grid */
+        #shop { padding: 60px 5%; }
+        .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .product-card { background: white; border-radius: 15px; border: 1px solid #e2e8f0; overflow: hidden; transition: 0.3s; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        
+        .img-box { height: 250px; background: #f1f5f9; overflow: hidden; }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .p-details { padding: 20px; }
+        .p-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--primary); }
+        .p-price { color: var(--accent); font-weight: 800; font-size: 1.3rem; display: block; margin-bottom: 15px; }
+        .wa-buy { background: var(--whatsapp); color: white; text-decoration: none; display: block; padding: 12px; border-radius: 8px; font-weight: 600; transition: 0.3s; }
+        .wa-buy:hover { background: #1eb954; }
+
+        /* Contact Section */
+        #contact { padding: 60px 5%; }
+        .contact-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 30px; }
+        .contact-card { background: var(--gray); padding: 30px; border-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .contact-card h3 { margin-bottom: 20px; color: var(--accent); font-size: 1.5rem; }
+        .contact-card p { margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+        
+        /* About Section */
+        #about { padding: 80px 10%; text-align: center; background: var(--gray); }
+        #about h2 { margin-bottom: 20px; }
+        #about p { font-size: 1.2rem; line-height: 1.8; color: #475569; }
+
+        /* Floating WhatsApp */
+        .wa-float { position: fixed; bottom: 30px; right: 30px; background: var(--whatsapp); color: white; width: 65px; height: 65px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 35px; text-decoration: none; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); z-index: 2000; transition: 0.3s; }
+        .wa-float:hover { transform: scale(1.1); }
+
+        footer { padding: 40px; background: var(--primary); color: white; text-align: center; }
+
+        @media (max-width: 768px) {
+            #home h1 { font-size: 2.2rem; }
+            .nav-links { display: none; } /* Mobile simplicity */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VAVUNIYA<span>MART</span></div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('shop')">Shop</a></li>
+            <li><a onclick="showPage('contact')">Contact Us</a></li>
+            <li><a onclick="showPage('about')">About</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="active">
+        <h1>Step Into Style</h1>
+        <p>Explore the largest collection of premium footwear in Vavuniya. Quality, Comfort, and Elegance in every step.</p>
+        <button class="cta-btn" onclick="showPage('shop')">Explore Shop</button>
+    </section>
+
+    <section id="shop">
+        <h2 style="text-align:center; font-size: 2rem;">Our Latest Arrivals</h2>
+        <p style="text-align:center; color: #64748b; margin-top: 10px;">Handpicked premium collection for you</p>
+        <div class="shop-grid" id="productContainer"></div>
+    </section>
+
+    <section id="contact">
+        <h2 style="text-align:center; font-size: 2rem;">Visit Our Store</h2>
+        <div class="contact-container">
+            <div class="contact-card">
+                <h3>Contact Details</h3>
+                <p>📍 A9 Road, Vavuniya Town, Sri Lanka.</p>
+                <p>📞 +94 77 123 4567</p>
+                <p>💬 WhatsApp: +94 77 216 2469</p>
+                <p>⏰ Open: 9:00 AM - 8:00 PM</p>
+                <a href="tel:+94771234567" class="wa-buy" style="background: var(--primary); margin-top: 10px;">Call to Order</a>
+            </div>
+            <div class="contact-card" style="padding:0; overflow:hidden;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15764.711867165038!2d80.48560025!3d8.7505856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3af966601f0160a3%3A0x8673323089d7b93b!2sVavuniya!5e0!3m2!1sen!2slk!4v1700000000000!5m2!1sen!2slk" width="100%" height="100%" style="border:0; min-height: 300px;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Vavuniya Mart</h2>
+        <p>
+            Vavuniya Mart is your trusted local destination for world-class footwear. Founded with a passion for style and quality, we bring you the latest trends at prices that fit your budget. We believe that everyone deserves to walk with confidence.
+        </p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Vavuniya Mart. All Rights Reserved.</p>
+    </footer>
+
+    <a href="https://wa.me/94771234567" class="wa-float">💬</a>
+
+    <script>
+        const products = [
+            { name: "White Sport Runner", price: "5,450", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" },
+            { name: "Urban Street Sneaker", price: "4,200", img: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600" },
+            { name: "Classic Brown Loafers", price: "6,100", img: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=600" },
+            { name: "Neon Athletic Pro", price: "8,900", img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600" },
+            { name: "Casual Canvas Blue", price: "2,800", img: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600" },
+            { name: "Pastel Fashion Lace", price: "3,500", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600" },
+            { name: "Black Office Formal", price: "5,200", img: "https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?w=600" },
+            { name: "Rugged Outdoor Boot", price: "9,500", img: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=600" }
+        ];
+
+        const container = document.getElementById('productContainer');
+        
+        function loadProducts() {
+            products.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="img-box">
+                        <img src="${p.img}" alt="${p.name}" loading="lazy">
+                    </div>
+                    <div class="p-details">
+                        <h3 class="p-name">${p.name}</h3>
+                        <span class="p-price">Rs. ${p.price}</span>
+                        <a href="https://wa.me/94772162469?text=Hi, I want to buy: ${p.name}" class="wa-buy">Order on WhatsApp</a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function showPage(pageId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(s => s.classList.remove('active'));
+            const activeSection = document.getElementById(pageId);
+            activeSection.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        loadProducts();
+    </script>
+</body>
+</html>
